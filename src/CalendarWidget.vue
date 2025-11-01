@@ -17,8 +17,11 @@ date.setHours(0, 0, 0, 0);
 
 const activeDate = ref<Date | null>(date);
 
-const month = computed(() => {
-  const monthString = currentDate.value.toLocaleDateString(getLocale(), { month: 'long' });
+const header = computed(() => {
+  const monthString = currentDate.value.toLocaleDateString(getLocale(), {
+    month: 'long',
+    year: 'numeric',
+  });
   return capitalize(monthString);
 });
 
@@ -80,7 +83,7 @@ function handleClick(day: Date) {
   <div class="widget">
     <div class="header">
       <button class="prev" @click="handlePrev">{{ '<' }}</button>
-      <div>{{ month }}</div>
+      <div>{{ header }}</div>
       <button class="next" @click="handleNext">{{ '>' }}</button>
     </div>
     <div class="body">
