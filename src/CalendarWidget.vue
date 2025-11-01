@@ -2,10 +2,10 @@
 import { capitalize, computed, ref } from 'vue';
 import getWeekdays from './helpers/get-weekdays';
 import getDayOfThisWeek from './helpers/get-day-of-this-week';
-import getLocale from './helpers/get-locale';
 
 interface Props {
   initialDate?: string;
+  locale: string;
 }
 
 const props = defineProps<Props>();
@@ -18,7 +18,7 @@ date.setHours(0, 0, 0, 0);
 const activeDate = ref<Date | null>(date);
 
 const header = computed(() => {
-  const monthString = currentDate.value.toLocaleDateString(getLocale(), {
+  const monthString = currentDate.value.toLocaleDateString(props.locale, {
     month: 'long',
     year: 'numeric',
   });
@@ -40,7 +40,7 @@ const lastSundayOfMonth = computed(() => {
   return getDayOfThisWeek(0, date);
 });
 
-const weekdays = getWeekdays();
+const weekdays = computed(() => getWeekdays(props.locale));
 
 const days = computed(() => {
   const dates = [];
@@ -110,7 +110,7 @@ function handleClick(day: Date) {
 
   <div class="output" v-if="activeDate">
     {{
-      activeDate.toLocaleDateString(getLocale(), {
+      activeDate.toLocaleDateString(props.locale, {
         weekday: 'long',
         year: 'numeric',
         month: 'long',
